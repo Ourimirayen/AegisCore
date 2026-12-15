@@ -1,0 +1,26 @@
+{
+  "version": 1, "author": "projet-securite", "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -120, "left": 150, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultra", "top": -130, "left": -150, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": 130, "left": 200, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "gas", "top": 230, "left": 20, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 130, "left": -150, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-led", "id": "led", "top": 200, "left": -230, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -280, "left": 20, "attrs": { "pins": "i2c" } }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []], ["esp:RX", "$serialMonitor:TX", "", []],
+    ["pir:VCC", "esp:3V3", "red", []], ["pir:GND", "esp:GND.1", "black", []], ["pir:OUT", "esp:27", "green", []],
+    ["ultra:VCC", "esp:5V", "red", []], ["ultra:GND", "esp:GND.2", "black", []],
+    ["ultra:TRIG", "esp:5", "orange", []], ["ultra:ECHO", "esp:18", "blue", []],
+    ["dht:VCC", "esp:3V3", "red", []], ["dht:GND", "esp:GND.1", "black", []], ["dht:SDA", "esp:15", "green", []],
+    ["gas:VCC", "esp:3V3", "red", []], ["gas:GND", "esp:GND.1", "black", []], ["gas:SIG", "esp:34", "purple", []],
+    ["bz:1", "esp:GND.1", "black", []], ["bz:2", "esp:26", "red", []],
+    ["led:A", "esp:25", "yellow", []], ["led:C", "esp:GND.1", "black", []],
+    ["lcd:VCC", "esp:5V", "red", []], ["lcd:GND", "esp:GND.1", "black", []],
+    ["lcd:SDA", "esp:21", "green", []], ["lcd:SCL", "esp:22", "blue", []]
+  ],
+  "dependencies": {}
+}
